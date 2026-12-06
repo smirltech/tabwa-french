@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_sound_lite/flutter_sound.dart';
+import 'package:flutter_sound/flutter_sound.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:tabwa_french/system/helpers/audio_recorder/components/sound_recorder.dart';
@@ -15,11 +15,11 @@ class SoundPlayer {
   Future init() async {
     _audioPlayer = FlutterSoundPlayer();
 
-    await _audioPlayer!.openAudioSession();
+    await _audioPlayer!.openPlayer();
   }
 
   void dispose() {
-    _audioPlayer!.closeAudioSession();
+    _audioPlayer!.closePlayer();
     _audioPlayer = null;
   }
 

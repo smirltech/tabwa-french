@@ -1,9 +1,9 @@
-import 'package:badges/badges.dart';
+import 'package:badges/badges.dart' as badges;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:smirl_version_checker/nv/version_checker.dart';
+import 'package:new_version_plus/new_version_plus.dart';
 import 'package:tabwa_french/app/controllers/auth_controller.dart';
 import 'package:tabwa_french/app/services/words_service.dart';
 import 'package:tabwa_french/app/views/home/components/main_menu.dart';
@@ -32,7 +32,7 @@ class _MyHomePageState extends State<HomeScreen> {
   initState() {
     super.initState();
 
-    final newVersion = VersionChecker(
+    final newVersion = NewVersionPlus(
       iOSId: 'org.smirl.tabwa_french',
       androidId: 'org.smirl.tabwa_french',
     );
@@ -46,11 +46,11 @@ class _MyHomePageState extends State<HomeScreen> {
     }
   }
 
-  basicStatusCheck(VersionChecker newVersion) {
+  basicStatusCheck(NewVersionPlus newVersion) {
     newVersion.showAlertIfNecessary(context: context);
   }
 
-  advancedStatusCheck(VersionChecker newVersion) async {
+  advancedStatusCheck(NewVersionPlus newVersion) async {
     final status = await newVersion.getVersionStatus();
 
     if (status != null && status.canUpdate) {
@@ -75,7 +75,7 @@ class _MyHomePageState extends State<HomeScreen> {
     SizeConfig.init(context);
     return SafeArea(
       child: Scaffold(
-        backgroundColor: Theme.of(context).backgroundColor,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         appBar: AppBar(
           leading: IconButton(
             icon: const Icon(Icons.menu),
@@ -110,15 +110,15 @@ class _MyHomePageState extends State<HomeScreen> {
                 cnt = _wordsService.filteredWords.value.length;
                 cntStr = cnt > 999 ? '999+' : cnt.toString();
               } on Exception catch (_) {}
-              return Badge(
+              return badges.Badge(
                 badgeContent: Text(cntStr,
                         style: TextStyle(
                             color: Colors.white, fontSize: getTextSize(9)))
                     .paddingSymmetric(
                   horizontal: 2,
                 ),
-                badgeColor: Theme.of(context).primaryColor,
-                position: BadgePosition.topEnd(top: 0, end: -5),
+                badgeStyle: badges.BadgeStyle(badgeColor: Theme.of(context).primaryColor),
+                position: badges.BadgePosition.topEnd(top: 0, end: -5),
                 child: TextButton(
                   onPressed: () {
                     final String v = _wordsService.categorie.value == 'tabwa'

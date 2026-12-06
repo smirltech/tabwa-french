@@ -1,4 +1,4 @@
-import 'package:badges/badges.dart';
+import 'package:badges/badges.dart' as badges;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -36,7 +36,7 @@ class _MyHomePageState extends State<ProverbScreen> {
     SizeConfig.init(context);
     return SafeArea(
       child: Scaffold(
-        backgroundColor: Theme.of(context).backgroundColor,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         appBar: AppBar(
           // title: Text(APP_NAME),
           title: CupertinoSearchTextField(
@@ -59,15 +59,15 @@ class _MyHomePageState extends State<ProverbScreen> {
                 cnt = _wordsService.filteredProverbs.value.length;
                 cntStr = cnt > 999 ? '999+' : cnt.toString();
               } on Exception catch (_) {}
-              return Badge(
+              return badges.Badge(
                 badgeContent: Text(cntStr,
                         style: TextStyle(
                             color: Colors.white, fontSize: getTextSize(9)))
                     .paddingSymmetric(
                   horizontal: 2,
                 ),
-                badgeColor: Theme.of(context).primaryColor,
-                position: BadgePosition.topEnd(top: 0, end: -1),
+                badgeStyle: badges.BadgeStyle(badgeColor: Theme.of(context).primaryColor),
+                position: badges.BadgePosition.topEnd(top: 0, end: -1),
                 child: TextButton(
                   onPressed: () {
                     final String v = _wordsService.categorie.value == 'tabwa'

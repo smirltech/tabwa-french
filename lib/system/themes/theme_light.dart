@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class ThemeLight {
   static const MaterialColor _baseColor = Colors.blue;
 
-  static ThemeData get theme => ThemeData.light().copyWith(
+  static ThemeData get theme => ThemeData.light(useMaterial3: false).copyWith(
         appBarTheme: const AppBarTheme().copyWith(color: _baseColor),
 
         primaryColor: _baseColor,
