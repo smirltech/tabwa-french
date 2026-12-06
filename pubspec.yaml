@@ -23,7 +23,7 @@ dependencies:
   get_storage: ^2.1.1
   new_version_plus: ^0.1.1
   package_info_plus: ^8.1.0
-  fluttertoast: ^8.2.12
+  fluttertoast: ^10.0.3
 
   # record and play audio
   flutter_sound: ^9.16.3
