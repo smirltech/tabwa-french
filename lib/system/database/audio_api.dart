@@ -22,6 +22,9 @@ class AudioApi {
       ),
     );
     req.fields.addAll(map);
+    // The API now requires a logged-in user to upload audio.
+    req.headers['Authorization'] = 'Bearer $token';
+    req.headers['Accept'] = 'application/json';
 
     logcat("req: ${req.fields.toString()}");
     File ff = File(file);
