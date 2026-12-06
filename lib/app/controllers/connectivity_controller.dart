@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 import '../../system/helpers/log_cat.dart';
 
 class ConnectivityController extends GetxController {
-  late StreamSubscription<ConnectivityResult> _subscription;
+  late StreamSubscription<List<ConnectivityResult>> _subscription;
   var connectivityResult = Rxn<ConnectivityResult>();
 
   @override
@@ -15,10 +15,10 @@ class ConnectivityController extends GetxController {
 
     _subscription = Connectivity()
         .onConnectivityChanged
-        .listen((ConnectivityResult result) {
-      // Got a new connectivity status!
-      // logcat('Connectivity change: ${result.name}');
-      connectivityResult.value = result;
+        .listen((List<ConnectivityResult> results) {
+      // connectivity_plus 6+ reports every active connection type.
+      connectivityResult.value =
+          results.isEmpty ? ConnectivityResult.none : results.first;
     });
   }
 

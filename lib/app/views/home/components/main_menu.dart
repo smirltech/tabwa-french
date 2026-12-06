@@ -13,7 +13,7 @@ class MainMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Theme.of(context).backgroundColor,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       appBar: AppBar(
         title: Text('menu'.tr, style: TextStyle(fontSize: getTextSize(16))),
       ),
@@ -120,7 +120,7 @@ class MainMenu extends StatelessWidget {
                           _authController.logout();
                         },
                         style: OutlinedButton.styleFrom(
-                          primary: Colors.red,
+                          backgroundColor: Colors.red,
                         ),
                         icon: Icon(
                           Icons.logout,
@@ -153,7 +153,7 @@ class MainMenu extends StatelessWidget {
                         Get.toNamed(Routes.register);
                       },
                       style: OutlinedButton.styleFrom(
-                        primary: Colors.orange,
+                        backgroundColor: Colors.orange,
                       ),
                       icon: Icon(
                         Icons.person_add_alt,

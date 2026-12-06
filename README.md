@@ -1,16 +1,34 @@
-# Tabwa French
+# Tabwa-French
 
-A tabwa french collective dictionary
+A collaborative Tabwa–French dictionary app. Anyone can search words in both
+directions; registered contributors can add words, translations, examples and
+pronunciation audio. The backend lives in
+[smirltech/tabwa-french-api](https://github.com/smirltech/tabwa-french-api).
 
-## Getting Started
+## Stack
 
-This project is a starting point for a Flutter application.
+- Flutter (stable channel, Dart 3.6+)
+- GetX for state, routing and translations
+- Targets Android, iOS, web and Windows
 
-A few resources to get you started if this is your first Flutter project:
+## Getting started
 
-- [Lab: Write your first Flutter app](https://flutter.dev/docs/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://flutter.dev/docs/cookbook)
+```bash
+flutter pub get
+flutter run
+```
 
-For help getting started with Flutter, view our
-[online documentation](https://flutter.dev/docs), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+The API base URL is set in `lib/system/database/configs.dart`.
+
+## Release signing (Android)
+
+Put your keystore details in `android/key.properties` (not committed):
+
+```
+storePassword=...
+keyPassword=...
+keyAlias=...
+storeFile=/path/to/keystore.jks
+```
+
+Without it, release builds are signed with the debug key.

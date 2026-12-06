@@ -13,7 +13,7 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Theme.of(context).backgroundColor,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       appBar: AppBar(
         title: Text('my profile'.tr),
         actions: [
@@ -38,13 +38,13 @@ class ProfileScreen extends StatelessWidget {
                   ListTile(
                     leading: const Icon(Icons.account_circle),
                     title: Text(_authController.user.value!.name!,
-                        style: Theme.of(context).textTheme.headline6),
+                        style: Theme.of(context).textTheme.titleLarge),
                     subtitle: Text('name'.tr),
                   ),
                   ListTile(
                     leading: const Icon(Icons.email),
                     title: Text(_authController.user.value!.email!,
-                        style: Theme.of(context).textTheme.headline6),
+                        style: Theme.of(context).textTheme.titleLarge),
                     subtitle: Text('email'.tr),
                   ),
                 ],

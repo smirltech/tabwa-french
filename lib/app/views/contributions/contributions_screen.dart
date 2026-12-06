@@ -1,4 +1,3 @@
-import 'package:easy_table/easy_table.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -17,7 +16,7 @@ class ContributionsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     SizeConfig.init(context);
     return Scaffold(
-      backgroundColor: Theme.of(context).backgroundColor,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       appBar: AppBar(
         title: Text('contributions'.tr),
       ),
@@ -31,39 +30,38 @@ class ContributionsScreen extends StatelessWidget {
                     style: TextStyle(fontSize: getTextSize(20)))
                 .paddingOnly(bottom: getShortSide(10.0)),
             Expanded(child: Obx(() {
-              return EasyTable<Buggy>(
-                EasyTableModel<Buggy>(
-                    rows: _wordsService.contributions.value,
+              // Built-in DataTable replaces the discontinued easy_table package.
+              final List<Buggy> rows = _wordsService.contributions.value;
+              DataCell num(int v) => DataCell(Center(child: Text('$v')));
+              DataColumn col(String label) => DataColumn(
+                    label: Expanded(
+                        child: Text(label.tr, textAlign: TextAlign.center)),
+                    numeric: true,
+                  );
+              return SingleChildScrollView(
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: DataTable(
+                    columnSpacing: getShortSide(16),
                     columns: [
-                      EasyTableColumn(
-                        name: 'name'.tr,
-                        stringValue: (row) => row.name,
-                        weight: 4,
-                        // width: Get.width * 0.4,
-                        // resizable: true,
-                      ),
-                      EasyTableColumn(
-                          name: 'words'.tr,
-                          intValue: (row) => row.wa,
-                          // width: Get.width * 0.15,
-                          alignment: Alignment.center),
-                      EasyTableColumn(
-                          name: 'edition'.tr,
-                          intValue: (row) => row.wm,
-                          //width: Get.width * 0.15,
-                          alignment: Alignment.center),
-                      EasyTableColumn(
-                          name: 'translations'.tr,
-                          intValue: (row) => row.ta,
-                          // width: Get.width * 0.15,
-                          alignment: Alignment.center),
-                      EasyTableColumn(
-                          name: 'edition'.tr,
-                          intValue: (row) => row.tm,
-                          // width: Get.width * 0.15,
-                          alignment: Alignment.center)
-                    ]),
-                columnsFit: true,
+                      DataColumn(label: Text('name'.tr)),
+                      col('words'),
+                      col('edition'),
+                      col('translations'),
+                      col('edition'),
+                    ],
+                    rows: [
+                      for (final row in rows)
+                        DataRow(cells: [
+                          DataCell(Text(row.name)),
+                          num(row.wa),
+                          num(row.wm),
+                          num(row.ta),
+                          num(row.tm),
+                        ]),
+                    ],
+                  ),
+                ),
               );
             })),
             SizedBox(height: getShortSide(10)),

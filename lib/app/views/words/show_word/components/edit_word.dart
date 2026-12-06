@@ -47,7 +47,7 @@ class EditWord extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Theme.of(context).backgroundColor,
+      color: Theme.of(context).colorScheme.surface,
       height: getShortSide(260),
       child: CustomScrollView(
         slivers: [

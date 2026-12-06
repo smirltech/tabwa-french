@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:ui';
 
-import 'package:flutter_sound_lite/flutter_sound.dart';
+import 'package:flutter_sound/flutter_sound.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -40,13 +40,13 @@ class SoundRecorder {
     if (status != PermissionStatus.granted) {
       throw RecordingPermissionException('Microphone permission not granted');
     }
-    await _audioRecorder!.openAudioSession();
+    await _audioRecorder!.openRecorder();
     _isRecorderInitialized = true;
   }
 
   void dispose() {
     if (_isRecorderInitialized) return;
-    _audioRecorder!.closeAudioSession();
+    _audioRecorder!.closeRecorder();
     _audioRecorder = null;
     _isRecorderInitialized = false;
   }

@@ -169,7 +169,7 @@ class _AudioRecorderState extends State<AudioRecorder> {
             Get.back();
           },
           style: ElevatedButton.styleFrom(
-            primary: Colors.red,
+            backgroundColor: Colors.red,
             minimumSize: const Size(150, 50),
           ),
           child: Text('cancel'.tr,
@@ -189,7 +189,7 @@ class _AudioRecorderState extends State<AudioRecorder> {
             //  Get.back();
           },
           style: ElevatedButton.styleFrom(
-            primary: Colors.blue,
+            backgroundColor: Colors.blue,
             minimumSize: const Size(150, 50),
           ),
           child: Text('confirm'.tr,
@@ -209,8 +209,8 @@ class _AudioRecorderState extends State<AudioRecorder> {
     return ElevatedButton.icon(
         style: ElevatedButton.styleFrom(
           minimumSize: const Size(150, 50),
-          primary: primary,
-          onPrimary: onPrimary,
+          backgroundColor: primary,
+          foregroundColor: onPrimary,
         ),
         onPressed: soundPlayer.isPlaying
             ? null
@@ -241,8 +241,8 @@ class _AudioRecorderState extends State<AudioRecorder> {
     return ElevatedButton.icon(
         style: ElevatedButton.styleFrom(
           minimumSize: const Size(150, 50),
-          primary: primary,
-          onPrimary: onPrimary,
+          backgroundColor: primary,
+          foregroundColor: onPrimary,
         ),
         onPressed: soundRecorder.isRecording
             ? null
